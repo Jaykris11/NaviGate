@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrackMate.MainPage"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="StiBlue">#004B8D</Color>
+            <Color x:Key="StiDarkBlue">#002F5D</Color>
+            <Color x:Key="StiYellow">#FFD100</Color>
+            <Color x:Key="LightGrayBg">#F5F7FA</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{StaticResource StiBlue}" Offset="0.1" />
+                    <GradientStop Color="{StaticResource StiDarkBlue}" Offset="1.0" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <Ellipse WidthRequest="300" HeightRequest="300" 
+                 Fill="White" Opacity="0.05"
+                 HorizontalOptions="End" VerticalOptions="Start"
+                 Margin="0,-100,-50,0"/>
+
+        <Border BackgroundColor="White"
+                StrokeShape="RoundRectangle 20"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                WidthRequest="340"
+                Padding="0"
+                StrokeThickness="0">
+
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.3" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="0">
+
+                <BoxView HeightRequest="6" Color="{StaticResource StiYellow}" />
+
+                <VerticalStackLayout Padding="30, 40, 30, 40" Spacing="20">
+
+                    <Label Text="NaviGate   "
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource StiBlue}"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Student Portal"
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           Margin="0,-10,0,10" />
+
+                    <Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 10" BackgroundColor="{StaticResource LightGrayBg}" HeightRequest="50">
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="Student Email"
+                               PlaceholderColor="#999"
+                               TextColor="#333"
+                               Keyboard="Email"
+                               Margin="15,0"/>
+                    </Border>
+
+                    <Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 10" BackgroundColor="{StaticResource LightGrayBg}" HeightRequest="50">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Entry x:Name="PasswordEntry"
+                                   Grid.Column="0"
+                                   Placeholder="Password"
+                                   PlaceholderColor="#999"
+                                   TextColor="#333"
+                                   IsPassword="True"
+                                   Margin="15,0"/>
+                            <Label Text="👁" 
+                                   Grid.Column="1"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,15,0"
+                                   TextColor="Gray">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnTogglePasswordTapped"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+
+                    <Button Text="LOGIN"
+                            Clicked="OnLoginClicked"
+                            BackgroundColor="{StaticResource StiBlue}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            Margin="0,10,0,0">
+                        <Button.Shadow>
+                            <Shadow Brush="{StaticResource StiBlue}" Offset="0,5" Radius="10" Opacity="0.4"/>
+                        </Button.Shadow>
+                    </Button>
+
+                    <ActivityIndicator x:Name="LoadingSpinner"
+                                       IsRunning="False"
+                                       IsVisible="False"
+                                       Color="{StaticResource StiBlue}"
+                                       HorizontalOptions="Center"/>
+
+                    <Label Text="Forgot Password?"
+                           TextColor="{StaticResource StiBlue}"
+                           FontSize="12"
+                           HorizontalOptions="Center"
+                           TextDecorations="Underline"/>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

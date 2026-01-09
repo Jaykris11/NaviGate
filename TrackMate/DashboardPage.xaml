@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrackMate.DashboardPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F5F7FA">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="StiDarkBlue">#002F5D</Color>
+            <Color x:Key="StiBlue">#004B8D</Color>
+            <Color x:Key="StiYellow">#FFD100</Color>
+            <Color x:Key="TextGray">#666666</Color>
+
+            <Style x:Key="SidebarBtn" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="#B0C4DE" />
+                <Setter Property="HorizontalOptions" Value="Start" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="Padding" Value="20,15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid RowDefinitions="Auto, *" BackgroundColor="#F5F7FA">
+
+            <Grid Grid.Row="0" HeightRequest="80" Padding="20,10" BackgroundColor="White">
+                <Grid.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.05"/>
+                </Grid.Shadow>
+                <Grid ColumnDefinitions="Auto, *, Auto">
+                    <Button Grid.Column="0" Text="☰" TextColor="{StaticResource StiDarkBlue}" FontSize="24" BackgroundColor="Transparent" Clicked="OnMenuClicked" WidthRequest="40" Padding="0"/>
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">
+                        <Label Text="TrackMate" TextColor="{StaticResource StiDarkBlue}" FontSize="18" FontAttributes="Bold"/>
+                        <Label x:Name="WelcomeLabel" Text="Welcome, Student" TextColor="Gray" FontSize="12"/>
+                    </VerticalStackLayout>
+
+                    <Border Grid.Column="2" StrokeShape="RoundRectangle 20" HeightRequest="40" WidthRequest="40" BackgroundColor="{StaticResource StiBlue}" StrokeThickness="0">
+                        <Label x:Name="InitialsLabel" Text="ST" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <ScrollView Grid.Row="1" Padding="20,20,20,100">
+                <VerticalStackLayout Spacing="25">
+
+                    <Border BackgroundColor="{StaticResource StiBlue}" StrokeShape="RoundRectangle 15" Padding="20" StrokeThickness="0">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                                <Label Text="How's your experience?" TextColor="White" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="We value your feedback." TextColor="#E0E0E0" FontSize="12"/>
+                                <Button Text="feedback.sti.edu" BackgroundColor="{StaticResource StiYellow}" TextColor="{StaticResource StiDarkBlue}" 
+                                        HorizontalOptions="Start" CornerRadius="8" HeightRequest="30" FontSize="11" FontAttributes="Bold" Margin="0,5,0,0" Padding="10,0"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="📝" FontSize="40" VerticalOptions="Center" Opacity="0.8"/>
+                        </Grid>
+                    </Border>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Recent Activity" FontAttributes="Bold" TextColor="{StaticResource StiDarkBlue}" FontSize="16"/>
+                        <Border BackgroundColor="White" StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="0">
+                            <CollectionView x:Name="RequestsList" HeightRequest="300">
+                                <CollectionView.EmptyView>
+                                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Center" Padding="40">
+                                        <Label Text="📭" FontSize="30" HorizontalOptions="Center"/>
+                                        <Label Text="No recent activity." TextColor="#999" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </CollectionView.EmptyView>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="50, *, Auto" Padding="15" ColumnSpacing="10">
+                                            <Border Grid.Column="0" BackgroundColor="#F0F4F8" HeightRequest="40" WidthRequest="40" StrokeShape="RoundRectangle 20" StrokeThickness="0">
+                                                <Label Text="{Binding Icon}" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                                <Label Text="{Binding Title}" FontAttributes="Bold" TextColor="#333" FontSize="14"/>
+                                                <Label Text="{Binding Subtitle}" TextColor="Gray" FontSize="12" LineBreakMode="TailTruncation"/>
+                                                <Label Text="{Binding Date, StringFormat='{0:MMM dd}'}" TextColor="#999" FontSize="10"/>
+                                            </VerticalStackLayout>
+                                            <Border Grid.Column="2" BackgroundColor="#E3F2FD" StrokeShape="RoundRectangle 8" Padding="10,4" VerticalOptions="Center" StrokeThickness="0">
+                                                <Label Text="{Binding Status}" TextColor="#004B8D" FontSize="10" FontAttributes="Bold"/>
+                                            </Border>
+                                            <BoxView Grid.ColumnSpan="3" HeightRequest="1" Color="#F5F5F5" VerticalOptions="End"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="School Updates" FontAttributes="Bold" TextColor="{StaticResource StiDarkBlue}" FontSize="16"/>
+                        <Border BackgroundColor="White" StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="15">
+                            <VerticalStackLayout Spacing="15">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Midterm Exams" FontAttributes="Bold" TextColor="#333" FontSize="13"/>
+                                    <Label Text="Nov 28 - 29" TextColor="{StaticResource StiBlue}" FontSize="12"/>
+                                    <BoxView HeightRequest="1" Color="#F0F0F0" Margin="0,5,0,0"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Sports Fest Registration" FontAttributes="Bold" TextColor="#333" FontSize="13"/>
+                                    <Label Text="Deadline: Dec 5" TextColor="{StaticResource StiBlue}" FontSize="12"/>
+                                    <BoxView HeightRequest="1" Color="#F0F0F0" Margin="0,5,0,0"/>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <Border Grid.RowSpan="2" VerticalOptions="End" Margin="20,0,20,20" StrokeShape="RoundRectangle 30" BackgroundColor="{StaticResource StiDarkBlue}" HeightRequest="65" StrokeThickness="0">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.25"/>
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*,*,*,*">
+
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDockHomeClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Label Text="🏠" FontSize="20" HorizontalOptions="Center" TextColor="{StaticResource StiYellow}"/>
+                    <Label Text="Home" FontSize="9" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2" Opacity="0.8">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDockTrackerClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Label Text="📍" FontSize="20" HorizontalOptions="Center" TextColor="White"/>
+                    <Label Text="Tracker" FontSize="9" TextColor="White" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="2" Opacity="0.7">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDockReportsClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Label Text="📜" FontSize="20" HorizontalOptions="Center" TextColor="White"/>
+                    <Label Text="History" FontSize="9" TextColor="White" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="3" VerticalOptions="Center" Spacing="2" Opacity="0.7">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDockProfileClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Label Text="👤" FontSize="20" HorizontalOptions="Center" TextColor="White"/>
+                    <Label Text="Profile" FontSize="9" TextColor="White" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <BoxView x:Name="MenuOverlay" Grid.RowSpan="2" BackgroundColor="#AA000000" IsVisible="False" InputTransparent="False">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnOverlayClicked"/>
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Grid x:Name="SidebarMenu" Grid.RowSpan="2" WidthRequest="260" HorizontalOptions="Start" TranslationX="-260" BackgroundColor="{StaticResource StiDarkBlue}" RowDefinitions="Auto, *, Auto">
+            <VerticalStackLayout Grid.Row="0" Padding="30,50,20,40">
+                <Label Text="TrackMate" TextColor="White" FontSize="24" FontAttributes="Bold"/>
+                <Label Text="Student Portal" TextColor="{StaticResource StiYellow}" FontSize="12"/>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Row="1" Spacing="5">
+                <Button Text="Home" Style="{StaticResource SidebarBtn}" BackgroundColor="#FFFFFF15" TextColor="White" Clicked="OnOverlayClicked"/>
+                <Label Text="REQUESTS" TextColor="#607D8B" FontSize="11" FontAttributes="Bold" Margin="20,20,0,5"/>
+                <Button Text="Admission Slip" Style="{StaticResource SidebarBtn}" Clicked="OnAdmissionSlipClicked"/>
+                <Button Text="Gate Pass" Style="{StaticResource SidebarBtn}" Clicked="OnGatePassClicked"/>
+                <Button Text="Exit Pass" Style="{StaticResource SidebarBtn}" Clicked="OnExitPassClicked"/>
+                <Label Text="OTHER" TextColor="#607D8B" FontSize="11" FontAttributes="Bold" Margin="20,20,0,5"/>
+                <Button Text="Lost &amp; Found" Style="{StaticResource SidebarBtn}" Clicked="OnLostFoundClicked"/>
+            </VerticalStackLayout>
+            <Button Grid.Row="2" Text="Log Out" TextColor="#FF6B6B" BackgroundColor="Transparent" Margin="20,0,20,30" HorizontalOptions="Start" Clicked="OnLogoutClicked"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>

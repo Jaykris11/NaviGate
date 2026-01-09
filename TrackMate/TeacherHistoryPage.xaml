@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrackMate.TeacherHistoryPage"
+             Title="Request History"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F4F6F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="StiDarkBlue">#002F5D</Color>
+            <Color x:Key="StiBlue">#004B8D</Color>
+            <Color x:Key="StiYellow">#FFD100</Color>
+            <Color x:Key="TextGray">#666666</Color>
+
+            <Color x:Key="ActiveFilterBg">#004B8D</Color>
+            <Color x:Key="ActiveFilterTxt">White</Color>
+            <Color x:Key="InactiveFilterBg">#E0E0E0</Color>
+            <Color x:Key="InactiveFilterTxt">#333</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource StiDarkBlue}" HeightRequest="140" Padding="20,20,20,0" VerticalOptions="Start">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Button Grid.Column="0" Text="❮" TextColor="White" BackgroundColor="#FFFFFF20" HeightRequest="45" WidthRequest="45" CornerRadius="22" Padding="0" FontSize="20" VerticalOptions="Start" Clicked="OnBackClicked"/>
+
+                <VerticalStackLayout Grid.Column="1" Margin="15,5,0,0">
+                    <Label Text="ARCHIVES &amp; LOGS" TextColor="{StaticResource StiYellow}" FontSize="12" FontAttributes="Bold" CharacterSpacing="2"/>
+                    <Label Text="Full History" TextColor="White" FontSize="24" FontAttributes="Bold" Margin="0,5,0,0"/>
+                </VerticalStackLayout>
+
+                <Button Grid.Column="2" 
+                        Text="📥" 
+                        TextColor="{StaticResource StiDarkBlue}" 
+                        BackgroundColor="{StaticResource StiYellow}" 
+                        HeightRequest="45" 
+                        WidthRequest="45" 
+                        CornerRadius="22" 
+                        Padding="0" 
+                        FontSize="20" 
+                        VerticalOptions="Start" 
+                        Clicked="OnDownloadClicked"/>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,-30,0,0" Padding="20,0,20,0">
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 20 20 0 0" StrokeThickness="0" VerticalOptions="Fill">
+                <Grid RowDefinitions="Auto, Auto, *">
+
+                    <Border Grid.Row="0" Margin="20,20,20,15" Stroke="#E0E0E0" StrokeShape="RoundRectangle 10" BackgroundColor="#FAFAFA" HeightRequest="45" Padding="15,0">
+                        <Grid ColumnDefinitions="Auto, *">
+                            <Label Text="🔍" VerticalOptions="Center" Opacity="0.5"/>
+                            <Entry x:Name="SearchEntry" Grid.Column="1" Placeholder="Search records..." TextChanged="OnSearchTextChanged" PlaceholderColor="#999" TextColor="#333" BackgroundColor="Transparent" FontSize="13" Margin="10,0"/>
+                        </Grid>
+                    </Border>
+
+                    <FlexLayout Grid.Row="1" Wrap="Wrap" JustifyContent="Start" AlignItems="Start" Direction="Row" Padding="20,0,20,15">
+
+                        <Button x:Name="BtnToday" Text="Today" Clicked="OnFilterDateClicked" BackgroundColor="{StaticResource ActiveFilterBg}" TextColor="{StaticResource ActiveFilterTxt}" CornerRadius="15" HeightRequest="32" FontSize="11" Padding="15,0" Margin="0,0,8,8"/>
+
+                        <Button x:Name="BtnWeek" Text="This Week" Clicked="OnFilterDateClicked" BackgroundColor="{StaticResource InactiveFilterBg}" TextColor="{StaticResource InactiveFilterTxt}" CornerRadius="15" HeightRequest="32" FontSize="11" Padding="15,0" Margin="0,0,8,8"/>
+
+                        <Button x:Name="BtnMonth" Text="This Month" Clicked="OnFilterDateClicked" BackgroundColor="{StaticResource InactiveFilterBg}" TextColor="{StaticResource InactiveFilterTxt}" CornerRadius="15" HeightRequest="32" FontSize="11" Padding="15,0" Margin="0,0,8,8"/>
+
+                        <Button x:Name="BtnYear" Text="This Year" Clicked="OnFilterDateClicked" BackgroundColor="{StaticResource InactiveFilterBg}" TextColor="{StaticResource InactiveFilterTxt}" CornerRadius="15" HeightRequest="32" FontSize="11" Padding="15,0" Margin="0,0,8,8"/>
+
+                        <Button x:Name="BtnAll" Text="All Time" Clicked="OnFilterDateClicked" BackgroundColor="{StaticResource InactiveFilterBg}" TextColor="{StaticResource InactiveFilterTxt}" CornerRadius="15" HeightRequest="32" FontSize="11" Padding="15,0" Margin="0,0,8,8"/>
+
+                    </FlexLayout>
+
+                    <CollectionView Grid.Row="2" x:Name="HistoryList" Margin="0,0,0,20">
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Label Text="📅" FontSize="40" HorizontalOptions="Center"/>
+                                <Label Text="No records found." TextColor="#999" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="20,5" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#F0F0F0" Padding="15">
+                                    <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, Auto">
+
+                                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontAttributes="Bold" TextColor="{StaticResource StiBlue}" FontSize="15"/>
+                                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Status}" TextColor="Gray" FontAttributes="Bold" FontSize="11" HorizontalOptions="End"/>
+
+                                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2" Margin="0,5,0,0">
+                                            <Label Text="{Binding StudentEmail}" TextColor="#333" FontSize="12" FontAttributes="Bold"/>
+                                            <Label Text="{Binding Subtitle}" TextColor="Gray" FontSize="12" LineBreakMode="TailTruncation"/>
+                                        </VerticalStackLayout>
+
+                                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Date, StringFormat='{0:MMM dd}'}" TextColor="#999" FontSize="11" VerticalOptions="End" HorizontalOptions="End"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
